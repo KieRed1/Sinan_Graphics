@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kiered1.github.io/Sinan_Graphics/sitemap.xml
