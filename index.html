@@ -1,845 +1,1191 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#451C2A">
-  <meta name="description" content="SINAN Graphics & Printing Press in Dilla, Ethiopia. Creative graphic design, printing, photocopying and digital services.">
-  <title>SINAN Graphics & Printing Press | Dilla</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --burgundy: #451C2A;
-      --burgundy-light: #713447;
-      --ivory: #F7F0E6;
-      --gold: #D6B65E;
-      --gold-light: #F0D99A;
-      --gold-dark: #A98238;
-      --ink: #281D20;
-      --muted: #75686A;
-      --white: #fff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "DM Sans", sans-serif;
-      background: var(--ivory);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    body.am {
-      font-family: "Noto Sans Ethiopic", sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .gold-text {
-      background: linear-gradient(
-        110deg,
-        #A98238,
-        #F0D99A,
-        #D6B65E,
-        #A98238
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Navigation */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(69, 28, 42, 0.96);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(214, 182, 94, 0.25);
-    }
-
-    .nav-inner {
-      max-width: 1180px;
-      margin: auto;
-      padding: 15px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--ivory);
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-name {
-      font-family: "Playfair Display", serif;
-      font-size: 29px;
-      font-weight: 700;
-      letter-spacing: 3px;
-    }
-
-    .brand-subtitle {
-      color: var(--gold-light);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .nav-links a {
-      color: var(--ivory);
-      font-size: 13px;
-      transition: color .25s;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-light);
-    }
-
-    .language-btn {
-      color: var(--gold-light);
-      background: transparent;
-      border: 1px solid var(--gold-dark);
-      padding: 8px 13px;
-      border-radius: 4px;
-    }
-
-    .menu-btn {
-      display: none;
-      color: var(--gold-light);
-      background: transparent;
-      border: 1px solid rgba(214,182,94,.5);
-      padding: 7px 12px;
-      border-radius: 4px;
-    }
-
-    /* Animated hero */
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(
-        125deg,
-        #451C2A,
-        #713447,
-        #451C2A,
-        #5A2638
-      );
-      background-size: 300% 300%;
-      animation: sinanGradient 18s ease infinite;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: -50%;
-      z-index: -1;
-      pointer-events: none;
-      border-radius: 45%;
-    }
-
-    .hero::before {
-      background: radial-gradient(
-        ellipse,
-        rgba(214,182,94,.22),
-        transparent 55%
-      );
-      animation: sinanGoldWave 16s ease-in-out infinite alternate;
-    }
-
-    .hero::after {
-      background: radial-gradient(
-        ellipse,
-        rgba(169,130,56,.16),
-        transparent 60%
-      );
-      animation: sinanGoldWave 22s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes sinanGradient {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes sinanGoldWave {
-      from { transform: translate(-8%, -5%) rotate(0deg); }
-      to { transform: translate(8%, 5%) rotate(18deg); }
-    }
-
-    .hero-inner {
-      max-width: 1180px;
-      width: 100%;
-      margin: auto;
-      padding: 105px 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      color: var(--gold-light);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-family: "Playfair Display", serif;
-      color: var(--ivory);
-      font-size: clamp(48px, 8vw, 88px);
-      line-height: 1.08;
-      max-width: 800px;
-      margin-bottom: 24px;
-    }
-
-    .hero-description {
-      color: rgba(247,240,230,.88);
-      font-size: 17px;
-      max-width: 570px;
-      margin-bottom: 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 24px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 13px;
-      transition: .25s;
-    }
-
-    .btn-gold {
-      background: linear-gradient(110deg, var(--gold-dark), var(--gold-light));
-      color: var(--burgundy);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--gold-light);
-      color: var(--gold-light);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-    }
-
-    .hero-note {
-      color: rgba(247,240,230,.7);
-      font-size: 12px;
-      margin-top: 35px;
-      letter-spacing: 1px;
-    }
-
-    /* General sections */
-    .section {
-      padding: 85px 24px;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: auto;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 45px;
-    }
-
-    .section-heading .eyebrow {
-      color: var(--gold-dark);
-      margin-bottom: 8px;
-    }
-
-    .section-heading h2 {
-      font-family: "Playfair Display", serif;
-      color: var(--burgundy);
-      font-size: clamp(32px, 5vw, 46px);
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-    }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .service-card {
-      background: #fffaf3;
-      border: 1px solid rgba(169,130,56,.2);
-      border-radius: 8px;
-      padding: 27px;
-      transition: transform .3s, box-shadow .3s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 35px rgba(69,28,42,.09);
-    }
-
-    .service-number {
-      font-family: "Playfair Display", serif;
-      color: var(--gold-dark);
-      font-size: 25px;
-      margin-bottom: 12px;
-    }
-
-    .service-card h3 {
-      color: var(--burgundy);
-      font-size: 17px;
-      margin-bottom: 9px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* About */
-    .about {
-      background: var(--burgundy);
-      color: var(--ivory);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .about-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .about .eyebrow {
-      color: var(--gold-light);
-    }
-
-    .about h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.2;
-      margin-bottom: 22px;
-    }
-
-    .about p {
-      color: rgba(247,240,230,.82);
-      margin-bottom: 16px;
-    }
-
-    .about-panel {
-      padding: 35px;
-      border: 1px solid rgba(214,182,94,.45);
-      border-radius: 8px;
-      background: rgba(255,255,255,.04);
-    }
-
-    .about-panel h3 {
-      color: var(--gold-light);
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      margin-bottom: 15px;
-    }
-
-    .about-panel p {
-      margin: 0;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .contact-card {
-      background: #fffaf3;
-      padding: 25px;
-      border: 1px solid rgba(169,130,56,.2);
-      border-radius: 7px;
-    }
-
-    .contact-card h3 {
-      color: var(--burgundy);
-      font-size: 17px;
-      margin-bottom: 12px;
-    }
-
-    .contact-card p,
-    .contact-card a {
-      color: var(--muted);
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-card a:hover {
-      color: var(--gold-dark);
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    /* Social */
-    .social {
-      background: #efe5d7;
-      padding: 55px 24px;
-      text-align: center;
-    }
-
-    .social h2 {
-      font-family: "Playfair Display", serif;
-      color: var(--burgundy);
-      font-size: 30px;
-      margin-bottom: 22px;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .social-links a {
-      border: 1px solid rgba(69,28,42,.25);
-      color: var(--burgundy);
-      padding: 9px 17px;
-      border-radius: 4px;
-      font-size: 13px;
-      transition: .2s;
-    }
-
-    .social-links a:hover {
-      background: var(--burgundy);
-      color: var(--gold-light);
-    }
-
-    /* Footer */
-    footer {
-      background: #30131D;
-      color: rgba(247,240,230,.7);
-      text-align: center;
-      padding: 30px 20px;
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: var(--gold-light);
-      font-family: "Playfair Display", serif;
-      font-size: 19px;
-      letter-spacing: 2px;
-    }
-
-    footer p {
-      margin-top: 8px;
-    }
-
-    /* Language handling */
-    [data-am] {
-      display: none;
-    }
-
-    body.am [data-en] {
-      display: none !important;
-    }
-
-    body.am [data-am] {
-      display: initial;
-    }
-
-    body.am .service-card,
-    body.am .contact-card {
-      font-family: "Noto Sans Ethiopic", sans-serif;
-    }
-
-    @media (max-width: 850px) {
-      .nav-links {
-        gap: 13px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-inner {
-        gap: 30px;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .nav-inner {
-        flex-wrap: wrap;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 12px 0;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        font-size: 14px;
-        padding: 5px 0;
-      }
-
-      .hero {
-        min-height: 570px;
-      }
-
-      .hero-inner {
-        padding: 80px 24px;
-      }
-
-      .hero-description {
-        font-size: 15px;
-      }
-
-      .section {
-        padding: 65px 20px;
-      }
-
-      .services-grid,
-      .about-inner,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-panel {
-        padding: 25px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2d0c18">
+<title>SINAN PRO — Graphics & Printing Press</title>
+<meta name="description" content="SINAN PRO Graphics & Printing Press — Creative design and printing services in Dilla, Ethiopia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine-deep: #240812;
+  --wine: #35111e;
+  --wine2: #4b192b;
+  --wine3: #632239;
+  --gold: #b89049;
+  --gold2: #d4b46a;
+  --gold3: #ead39c;
+  --ivory: #fbf7f0;
+  --ivory-soft: #f3ece0;
+  --ivory-border: rgba(184, 144, 73, 0.28);
+  --ink: #2c0d17;
+  --ink-muted: #674b53;
+  --cream: #f7f0e6;
+  --muted: #c8b6b0;
+  --serif: "Cormorant Garamond", "Noto Sans Ethiopic", Georgia, serif;
+  --sans: "DM Sans", "Noto Sans Ethiopic", sans-serif;
+  --line: rgba(212, 180, 106, 0.22);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  color: var(--cream);
+  background: var(--wine-deep);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+section { scroll-margin-top: 88px; }
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; }
+::selection { background: var(--gold2); color: var(--wine-deep); }
+
+/* DEEP BURGUNDY ANIMATED BACKGROUND & SMOOTH FLOWING WAVES */
+.background-motion {
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 20% 25%, rgba(99, 34, 57, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 60% at 82% 72%, rgba(75, 25, 43, 0.6) 0%, transparent 72%),
+    linear-gradient(155deg, #1d060e 0%, #33101d 50%, #240812 100%);
+  animation: deepBurgundyDrift 34s ease-in-out infinite alternate;
+}
+@keyframes deepBurgundyDrift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+  50% { transform: translate3d(1%, 1.2%, 0) scale(1.05); }
+  100% { transform: translate3d(2%, -1.5%, 0) scale(1.03); }
+}
+
+.flowing-waves {
+  position: fixed;
+  inset: -15%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse 85% 32% at 30% 35%, rgba(66, 20, 37, 0.48) 0%, transparent 68%),
+    radial-gradient(ellipse 90% 38% at 72% 62%, rgba(53, 15, 29, 0.52) 0%, transparent 70%);
+  filter: blur(28px);
+  animation: smoothWaveMotion 28s ease-in-out infinite alternate;
+}
+@keyframes smoothWaveMotion {
+  0% { transform: translate3d(-3%, 1.5%, 0) skewY(-2deg); }
+  100% { transform: translate3d(3%, -2%, 0) skewY(2deg); }
+}
+
+/* SOFT CHAMPAGNE-GOLD LIGHT (SUBTLE, NO GLITTER) */
+.champagne-light {
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background:
+    radial-gradient(ellipse 46% 28% at 24% 32%, rgba(234, 211, 156, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 30% at 78% 66%, rgba(212, 180, 106, 0.16) 0%, transparent 74%);
+  filter: blur(42px);
+  animation: softChampagneSweep 36s ease-in-out infinite alternate;
+}
+@keyframes softChampagneSweep {
+  0% { transform: translate3d(-4%, 2%, 0); }
+  100% { transform: translate3d(4%, -2.5%, 0); }
+}
+
+.container { width: min(1220px, 90%); margin: auto; }
+.gold { color: var(--gold3); }
+.ivory-gold { color: var(--gold); }
+
+.kicker {
+  color: var(--gold2);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ivory-section .kicker {
+  color: #966f2c;
+}
+
+.rule {
+  height: 1px;
+  width: 65px;
+  background: linear-gradient(90deg, rgba(184, 144, 73, 0.45), rgba(234, 211, 156, 0.75), rgba(184, 144, 73, 0.45));
+  margin: 24px 0;
+}
+.ivory-section .rule {
+  background: linear-gradient(90deg, rgba(184, 144, 73, 0.2), rgba(184, 144, 73, 0.75), rgba(184, 144, 73, 0.2));
+}
+
+/* MINIMAL NAVIGATION */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(31, 9, 17, 0.8);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 180, 106, 0.14);
+}
+.nav {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.025em;
+  line-height: 0.85;
+  white-space: nowrap;
+}
+.brand sup {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--gold3);
+  vertical-align: super;
+  margin-left: 3px;
+  letter-spacing: 0.1em;
+  position: relative;
+  top: -0.3em;
+}
+.brand small {
+  display: block;
+  font-family: var(--sans);
+  color: var(--gold2);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  margin-top: 10px;
+}
+
+.navlinks { display: flex; gap: 30px; list-style: none; }
+.navlinks a {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e6dad4;
+  transition: color 0.3s;
+}
+.navlinks a:hover { color: var(--gold3); }
+
+.navright { display: flex; gap: 12px; align-items: center; }
+.language {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--gold3);
+  padding: 8px 13px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  transition: background 0.3s, border-color 0.3s;
+}
+.language:hover {
+  background: rgba(212, 180, 106, 0.09);
+  border-color: rgba(212, 180, 106, 0.4);
+}
+.menu {
+  display: none;
+  background: none;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+}
+
+/* HERO SECTION ON DEEP BURGUNDY */
+.hero {
+  min-height: 820px;
+  padding: 150px 0 100px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+  position: relative;
+}
+.hero-copy { position: relative; z-index: 3; }
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.hero-label:before {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: rgba(212, 180, 106, 0.65);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(80px, 10.5vw, 150px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+  margin: 36px 0 26px;
+}
+.hero h1 .second {
+  display: block;
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: var(--gold3);
+  margin-top: 15px;
+}
+.hero h1 sup {
+  font-family: var(--sans);
+  font-size: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold3);
+  position: relative;
+  top: -0.3em;
+  margin-left: 4px;
+}
+.hero-subtitle {
+  font-family: var(--serif);
+  font-size: 23px;
+  color: #e7dbd5;
+  letter-spacing: 0.04em;
+}
+.hero-description {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 2;
+  max-width: 445px;
+  margin-top: 22px;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 0.35s, box-shadow 0.35s, background 0.35s;
+}
+.button.primary {
+  color: #240812;
+  background: linear-gradient(115deg, #b89049, #e6cc8e, #c59e54);
+}
+.button.secondary {
+  border: 1px solid rgba(212, 180, 106, 0.42);
+  color: var(--gold3);
+  background: transparent;
+}
+.button.dark-primary {
+  color: var(--ivory);
+  background: var(--wine);
+}
+.button.dark-secondary {
+  border: 1px solid rgba(184, 144, 73, 0.55);
+  color: var(--ink);
+  background: transparent;
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(18, 4, 9, 0.28);
+}
+
+.hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 62px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #b9a5a0;
+}
+.hero-foot span { color: var(--gold2); }
+
+/* HERO VISUAL COMPOSITION */
+.hero-art {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art-halo {
+  width: min(100%, 490px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 180, 106, 0.22);
+  border-radius: 50%;
+  position: absolute;
+}
+.art-halo:before,
+.art-halo:after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(212, 180, 106, 0.14);
+  border-radius: 50%;
+}
+.art-halo:after {
+  inset: 56px;
+  border-style: dashed;
+  opacity: 0.4;
+}
+.art-card {
+  width: 82%;
+  height: 460px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(212, 180, 106, 0.36);
+  padding: 13px;
+  transform: rotate(2deg);
+  background: rgba(34, 10, 19, 0.65);
+  box-shadow: 20px 30px 75px rgba(15, 3, 8, 0.55);
+}
+.art-card-inner {
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(145deg, #632239, #290a15 72%);
+}
+.art-card-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.84;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+.art-card:hover .art-card-inner img {
+  transform: scale(1.03);
+}
+.art-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 50px 20px 22px;
+  background: linear-gradient(transparent, rgba(24, 7, 13, 0.92));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.monogram-badge {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold3);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.art-caption {
+  font-size: 8px;
+  letter-spacing: 0.34em;
+  color: var(--gold2);
+  margin-top: 8px;
+}
+.art-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.art-dots button {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 180, 106, 0.7);
+  background: transparent;
+  transition: transform 0.3s, background 0.3s;
+}
+.art-dots button.active {
+  background: var(--gold3);
+  transform: scale(1.15);
+}
+
+/* INTRO STRIP */
+.intro-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 25px 0;
+  background: rgba(20, 5, 11, 0.32);
+}
+.strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.strip-item {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--gold3);
+}
+.strip-item small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.17em;
+  margin-top: 5px;
+}
+
+/* IVORY CONTENT SECTIONS FOR READABILITY */
+.ivory-section {
+  background: var(--ivory);
+  color: var(--ink);
+  position: relative;
+  border-top: 1px solid rgba(184, 144, 73, 0.35);
+  border-bottom: 1px solid rgba(184, 144, 73, 0.35);
+}
+.ivory-section .heading h2,
+.ivory-section .about-copy h2,
+.ivory-section .contact-details h2 {
+  color: var(--ink);
+}
+.ivory-section .heading p,
+.ivory-section .about-copy p,
+.ivory-section .contact-details > p {
+  color: var(--ink-muted);
+}
+
+.section { padding: 120px 0; }
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 55px;
+}
+.heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(46px, 6vw, 80px);
+  font-weight: 400;
+  line-height: 0.92;
+  margin-top: 18px;
+}
+.heading p {
+  max-width: 340px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.heading.center { display: block; text-align: center; }
+.heading.center p { margin: 20px auto 0; }
+.heading.center .rule { margin: 25px auto; }
+
+/* SERVICES ON IVORY */
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--ivory-border);
+  border-left: 1px solid var(--ivory-border);
+  background: var(--ivory-soft);
+}
+.service {
+  padding: 30px 25px 35px;
+  min-height: 245px;
+  border-right: 1px solid var(--ivory-border);
+  border-bottom: 1px solid var(--ivory-border);
+  position: relative;
+  transition: background 0.35s;
+  overflow: hidden;
+}
+.service:hover {
+  background: #ffffff;
+}
+.service-top {
+  display: flex;
+  justify-content: space-between;
+  color: #966f2c;
+  font-size: 10px;
+  font-weight: 600;
+}
+.service-symbol {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  font-family: var(--serif);
+  font-size: 38px;
+  color: var(--wine2);
+}
+.service h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.service p {
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+/* FEATURE BANNER ON DEEP BURGUNDY */
+.feature {
+  padding: 85px 0;
+  background: linear-gradient(108deg, rgba(75, 25, 43, 0.72), rgba(36, 8, 18, 0.85) 62%, rgba(58, 17, 32, 0.75));
+  position: relative;
+  overflow: hidden;
+}
+.feature:before {
+  content: "SINAN";
+  position: absolute;
+  right: -10px;
+  top: -85px;
+  font-family: var(--serif);
+  font-size: 240px;
+  color: rgba(234, 211, 156, 0.03);
+  white-space: nowrap;
+}
+.feature-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  position: relative;
+}
+.feature h2 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 6vw, 74px);
+  font-weight: 400;
+  line-height: 0.96;
+  max-width: 750px;
+}
+.feature p { color: var(--muted); font-size: 12.5px; margin-top: 20px; }
+
+/* PORTFOLIO ON IVORY */
+.portfolio {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 0.85fr;
+  grid-template-rows: 255px 255px;
+  gap: 16px;
+}
+.project {
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--ivory-border);
+  background: var(--ivory-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project:first-child { grid-row: span 2; }
+.project-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(184, 144, 73, 0.25);
+}
+.project-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.86) contrast(1.03);
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+.project:hover .project-frame img {
+  transform: scale(1.04);
+  filter: brightness(0.95) contrast(1.05);
+}
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 8, 15, 0.1) 38%, rgba(28, 8, 15, 0.88) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+.project-tag {
+  font-size: 7.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold3);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.project-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ivory);
+  line-height: 1.1;
+}
+.project:first-child .project-name {
+  font-size: 32px;
+}
+
+/* ABOUT ON IVORY */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 85px;
+  align-items: center;
+}
+.about-visual {
+  height: 490px;
+  position: relative;
+  background: linear-gradient(145deg, #5e2036, #290914);
+  border: 1px solid rgba(184, 144, 73, 0.4);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.about-visual-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(234, 211, 156, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-visual-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+.about-monogram {
+  font-family: var(--serif);
+  font-size: 124px;
+  color: var(--gold3);
+  z-index: 1;
+  text-shadow: 0 12px 35px rgba(18, 5, 11, 0.7);
+}
+.about-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(46px, 6vw, 74px);
+  font-weight: 400;
+  line-height: 0.92;
+  margin: 22px 0;
+}
+.about-copy p {
+  font-size: 13px;
+  line-height: 2;
+  margin: 17px 0;
+}
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 35px;
+}
+.value {
+  border-left: 1.5px solid var(--gold);
+  padding: 10px 14px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--ivory-soft);
+}
+
+/* CONTACT ON IVORY */
+.contact-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ivory-border);
+  background: var(--ivory-soft);
+}
+.contact-details { padding: 55px; }
+.contact-details h2 {
+  font-family: var(--serif);
+  font-size: 55px;
+  font-weight: 400;
+  margin: 18px 0;
+}
+.contact-details > p {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.detail {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--ivory-border);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.detail strong {
+  display: block;
+  font-size: 8px;
+  color: #966f2c;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.map-panel {
+  background:
+    linear-gradient(rgba(36, 8, 18, 0.78), rgba(36, 8, 18, 0.88)),
+    repeating-linear-gradient(45deg, rgba(234, 211, 156, 0.05) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(-45deg, rgba(234, 211, 156, 0.04) 0 1px, transparent 1px 32px),
+    #3d1322;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+.map-panel h3 {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+.map-panel p { color: var(--muted); font-size: 11.5px; margin-bottom: 25px; }
+
+/* FOOTER ON DEEP BURGUNDY */
+footer {
+  padding: 45px 0;
+  background: rgba(22, 5, 11, 0.65);
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+.footer-copy {
+  color: #b7a39d;
+  font-size: 9px;
+  line-height: 2;
+  margin-top: 18px;
+}
+.socials { display: flex; gap: 18px; flex-wrap: wrap; }
+.socials a { font-size: 9px; color: var(--gold3); letter-spacing: 0.1em; }
+.socials a:hover { color: #ffffff; }
+
+/* MOTION */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+  .navlinks { gap: 16px; }
+  .hero { min-height: 700px; }
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { gap: 40px; }
+}
+@media(max-width: 700px) {
+  section { scroll-margin-top: 75px; }
+  .nav { min-height: 75px; }
+  .menu { display: block; }
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 75px; left: 0; right: 0;
+    background: #240812;
+    padding: 25px 5%;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+  .navlinks.open { display: flex; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 135px 0 70px;
+    gap: 24px;
+  }
+  .hero h1 { font-size: clamp(76px, 18vw, 120px); }
+  .hero-art { min-height: 410px; }
+  .art-card { height: 375px; max-width: 350px; }
+  .art-halo { width: 370px; }
+  .strip-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+  .section { padding: 85px 0; }
+  .heading { display: block; }
+  .heading p { margin-top: 25px; }
+  .services { grid-template-columns: 1fr 1fr; }
+  .service { padding: 23px 17px; min-height: 230px; }
+  .service h3 { font-size: 20px; }
+  .feature-inner { display: block; }
+  .feature .button { margin-top: 28px; }
+  .portfolio {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 200px 200px;
+  }
+  .project:first-child { grid-column: span 2; grid-row: auto; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { height: 340px; }
+  .contact-box { grid-template-columns: 1fr; }
+  .contact-details { padding: 35px 25px; }
+  .map-panel { min-height: 300px; }
+  .footer { display: block; }
+  .socials { margin-top: 30px; }
+}
+@media(max-width: 390px) {
+  .services { grid-template-columns: 1fr; }
+  .portfolio { grid-template-rows: 200px 175px 175px; }
+  .brand { font-size: 29px; }
+}
+</style>
 </head>
 
 <body>
+<div class="background-motion"></div>
+<div class="flowing-waves"></div>
+<div class="champagne-light"></div>
 
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#home">
-        <span class="brand-name gold-text">SINAN</span>
-        <span class="brand-subtitle">Graphics & Printing Press</span>
-      </a>
+<!-- MINIMAL NAVIGATION -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">SINAN<sup>PRO</sup><small>GRAPHICS & PRINTING PRESS</small></a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#home" data-en="Home" data-am="መነሻ">Home</a></li>
+      <li><a href="#services" data-en="Services" data-am="አገልግሎቶች">Services</a></li>
+      <li><a href="#portfolio" data-en="Portfolio" data-am="ስራዎች">Portfolio</a></li>
+      <li><a href="#about" data-en="About" data-am="ስለ እኛ">About</a></li>
+      <li><a href="#contact" data-en="Contact" data-am="አድራሻ">Contact</a></li>
+    </ul>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#home"><span data-en>Home</span><span data-am>መነሻ</span></a>
-        <a href="#services"><span data-en>Services</span><span data-am>አገልግሎቶች</span></a>
-        <a href="#about"><span data-en>About</span><span data-am>ስለ እኛ</span></a>
-        <a href="#contact"><span data-en>Contact</span><span data-am>ያግኙን</span></a>
-        <button class="language-btn" id="languageBtn">አማርኛ</button>
-      </nav>
+    <div class="navright">
+      <button class="language" onclick="changeLanguage()" id="lang">አማ</button>
+      <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu">☰</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <p class="eyebrow">
-          <span data-en>CREATIVITY • QUALITY • SERVICE</span>
-          <span data-am>ፈጠራ • ጥራት • አገልግሎት</span>
-        </p>
+<main>
+<!-- HERO SECTION ON DEEP BURGUNDY -->
+<section class="container hero" id="home">
+  <div class="hero-copy">
+    <div class="kicker hero-label" data-en="DILLA · ETHIOPIA · CREATIVE STUDIO" data-am="ዲላ · ኢትዮጵያ · የፈጠራ ስቱዲዮ">DILLA · ETHIOPIA · CREATIVE STUDIO</div>
 
-        <h1>
-          <span data-en>Print Your Ideas.<br><span class="gold-text">Build Your Future.</span></span>
-          <span data-am>ሀሳብዎን ያትሙ።<br><span class="gold-text">ወደ ስኬት ይለውጡ።</span></span>
-        </h1>
+    <h1>SINAN<sup>PRO</sup><span class="second" data-en="Create." data-am="ይፍጠሩ።">Create.</span></h1>
 
-        <p class="hero-description">
-          <span data-en>Creative graphic design, professional printing and reliable digital services — all in one place.</span>
-          <span data-am>የግራፊክ ዲዛይን፣ የህትመት እና የዲጂታል አገልግሎቶች በአንድ ቦታ።</span>
-        </p>
+    <div class="hero-subtitle"><span data-en="Inspire." data-am="ያነሳሱ።">Inspire.</span> <span class="gold" data-en="Elevate." data-am="ያሳድጉ።">Elevate.</span></div>
+    <div class="rule"></div>
 
-        <div class="hero-buttons">
-          <a class="btn btn-gold" href="https://wa.me/251936133997" target="_blank" rel="noopener">
-            <span data-en>Contact Us</span><span data-am>ያግኙን</span>
-          </a>
-          <a class="btn btn-outline" href="#services">
-            <span data-en>Explore Services</span><span data-am>አገልግሎቶችን ይመልከቱ</span>
-          </a>
-        </div>
+    <p class="hero-description"
+       data-en="Where imagination meets craftsmanship. We deliver high-quality printing, distinctive graphic design, and refined digital document solutions in Dilla and beyond."
+       data-am="ምናብ ከሙያዊ ብቃት የሚገናኝበት። በዲላ እና ከዚያም ባሻገር ከፍተኛ ጥራት ያለው ህትመት፣ ልዩ ግራፊክ ዲዛይን እና ሙያዊ ዲጂታል ሰነዶችን እናቀርባለን።">
+      Where imagination meets craftsmanship. We deliver high-quality printing, distinctive graphic design, and refined digital document solutions in Dilla and beyond.
+    </p>
 
-        <p class="hero-note">
-          <span data-en>DILLA, ETHIOPIA • OPEN 7 DAYS A WEEK</span>
-          <span data-am>ዲላ፣ ኢትዮጵያ • በሳምንት 7 ቀናት ክፍት</span>
-        </p>
-      </div>
-    </section>
+    <div class="hero-actions">
+      <a class="button primary" href="https://wa.me/251936133997" target="_blank" rel="noopener" data-en="Get a Quote ↗" data-am="ዋጋ ይጠይቁ ↗">Get a Quote ↗</a>
+      <a class="button secondary" href="#portfolio" data-en="Explore Our Work" data-am="ስራዎቻችንን ይመልከቱ">Explore Our Work</a>
+    </div>
 
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">
-            <span data-en>WHAT WE DO</span><span data-am>አገልግሎቶቻችን</span>
-          </p>
-          <h2>
-            <span data-en>Our Services</span><span data-am>የምንሰጣቸው አገልግሎቶች</span>
-          </h2>
-          <p>
-            <span data-en>Practical creative and printing solutions for individuals, students and businesses.</span>
-            <span data-am>ለግለሰቦች፣ ለተማሪዎች እና ለድርጅቶች የፈጠራና የህትመት መፍትሄዎች።</span>
-          </p>
-        </div>
+    <div class="hero-foot"><span>01</span> <span data-en="DESIGN · PRINT · INSPIRE · DELIVER" data-am="ዲዛይን · ህትመት · መነሳሳት · አቅርቦት">DESIGN · PRINT · INSPIRE · DELIVER</span></div>
+  </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-number">01</div>
-            <h3><span data-en>Graphic Design</span><span data-am>ግራፊክ ዲዛይን</span></h3>
-            <p><span data-en>Creative visual designs for personal and business needs.</span><span data-am>ለግልና ለንግድ የሚሆኑ የፈጠራ ዲዛይኖች።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">02</div>
-            <h3><span data-en>Banner Design & Printing</span><span data-am>ባነር ዲዛይንና ህትመት</span></h3>
-            <p><span data-en>Custom banner design and large-format printing.</span><span data-am>ባነር ዲዛይንና ትልቅ መጠን ያለው ህትመት።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">03</div>
-            <h3><span data-en>Business Card Design</span><span data-am>የቢዝነስ ካርድ ዲዛይን</span></h3>
-            <p><span data-en>Professional business card design services.</span><span data-am>ሙያዊ የቢዝነስ ካርድ ዲዛይን።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">04</div>
-            <h3><span data-en>ID Card Design & Printing</span><span data-am>የመታወቂያ ካርድ ዲዛይንና ህትመት</span></h3>
-            <p><span data-en>ID card layout, design and printing.</span><span data-am>የመታወቂያ ካርድ ዲዛይንና ህትመት።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">05</div>
-            <h3><span data-en>Document Preparation & Typing</span><span data-am>የሰነድ ዝግጅትና ትየባ</span></h3>
-            <p><span data-en>Document formatting, typing and preparation.</span><span data-am>የሰነድ ትየባ፣ ቅርጸትና ዝግጅት።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">06</div>
-            <h3><span data-en>Photocopying & Printing</span><span data-am>ፎቶ ኮፒና ህትመት</span></h3>
-            <p><span data-en>Document photocopying and printing services.</span><span data-am>የሰነድ ፎቶ ኮፒና ህትመት።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">07</div>
-            <h3><span data-en>Document Scanning</span><span data-am>ሰነድ ስካን ማድረግ</span></h3>
-            <p><span data-en>Digital scanning of documents and images.</span><span data-am>ሰነዶችንና ምስሎችን ወደ ዲጂታል መቀየር።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">08</div>
-            <h3><span data-en>Document Lamination</span><span data-am>ሰነድ ላሚኔሽን</span></h3>
-            <p><span data-en>Protective lamination for important documents.</span><span data-am>አስፈላጊ ሰነዶችን በላሚኔሽን መጠበቅ።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">09</div>
-            <h3><span data-en>Passport Photo Editing & Printing</span><span data-am>የፓስፖርት ፎቶ አርትዖትና ህትመት</span></h3>
-            <p><span data-en>Passport-size photo editing, printing and copying. Photo-taking is not provided.</span><span data-am>የፓስፖርት ፎቶ አርትዖት፣ ህትመትና ኮፒ። ፎቶ ማንሳት አናቀርብም።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">10</div>
-            <h3><span data-en>CV Writing & Formatting</span><span data-am>ሲቪ ዝግጅትና ቅርጸት</span></h3>
-            <p><span data-en>Clear, organized CV writing and formatting.</span><span data-am>ጥሩ አደረጃጀት ያለው የሲቪ ዝግጅት።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">11</div>
-            <h3><span data-en>Custom Design & Free Revisions</span><span data-am>ልዩ ዲዛይንና ነፃ ማሻሻያ</span></h3>
-            <p><span data-en>Custom designs with free customer suggestions and revisions.</span><span data-am>በደንበኛ አስተያየት መሰረት ነፃ ማሻሻያ ያለው ዲዛይን።</span></p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-number">12</div>
-            <h3><span data-en>Online Document & Design Services</span><span data-am>የመስመር ላይ የሰነድና ዲዛይን አገልግሎት</span></h3>
-            <p><span data-en>Send requirements through Telegram or WhatsApp and receive your completed work online.</span><span data-am>መስፈርቶችዎን በቴሌግራም ወይም በዋትስአፕ ይላኩ፤ የተጠናቀቀውን ስራ በመስመር ላይ ይቀበሉ።</span></p>
-          </article>
+  <!-- HERO VISUAL COMPOSITION -->
+  <div class="hero-art">
+    <div class="art-halo"></div>
+    <div class="art-card">
+      <div class="art-card-inner">
+        <img id="heroSlide" src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=1000&q=85" alt="Large format printing press at SINAN PRO">
+        <div class="art-overlay">
+          <div class="monogram-badge">SP</div>
+          <div class="art-caption">CREATE · INSPIRE · ELEVATE</div>
+          <div class="art-dots" id="heroDots">
+            <button class="active" onclick="setSlide(0)" aria-label="Slide 1"></button>
+            <button onclick="setSlide(1)" aria-label="Slide 2"></button>
+            <button onclick="setSlide(2)" aria-label="Slide 3"></button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section about" id="about">
-      <div class="container about-inner">
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="container strip-inner">
+    <div class="strip-item"><span data-en="Creative Design" data-am="የፈጠራ ዲዛይን">Creative Design</span><small data-en="IDEAS WITH IDENTITY" data-am="መለያ ያላቸው ሀሳቦች">IDEAS WITH IDENTITY</small></div>
+    <div class="strip-item"><span data-en="Fine Printing" data-am="ጥራት ያለው ህትመት">Fine Printing</span><small data-en="DETAILS THAT MATTER" data-am="ለዝርዝር ጉዳዮች ትኩረት">DETAILS THAT MATTER</small></div>
+    <div class="strip-item"><span data-en="Digital Services" data-am="ዲጂታል አገልግሎቶች">Digital Services</span><small data-en="MADE SIMPLE" data-am="ቀላል እና ፈጣን">MADE SIMPLE</small></div>
+    <div class="strip-item"><span data-en="Customer Care" data-am="የደንበኞች እንክብካቤ">Customer Care</span><small data-en="YOUR VISION FIRST" data-am="ራዕይዎ ይቀድማል">YOUR VISION FIRST</small></div>
+  </div>
+</div>
+
+<!-- SERVICES ON IVORY -->
+<section class="section ivory-section" id="services">
+  <div class="container">
+    <div class="heading reveal">
+      <div>
+        <div class="kicker" data-en="01 — Our Expertise" data-am="01 — የእኛ ሙያ">01 — Our Expertise</div>
+        <h2><span data-en="Services with" data-am="አገልግሎቶች">Services with</span><br><span class="ivory-gold" data-en="distinction." data-am="በልዩ ጥራት።">distinction.</span></h2>
+      </div>
+      <p data-en="Every project is an opportunity to create something thoughtful, beautiful and useful. Explore our creative and document services."
+         data-am="እያንዳንዱ ስራ አሳቢ፣ ውብ እና ጠቃሚ ነገር የመፍጠር እድል ነው። የፈጠራ እና የሰነድ አገልግሎቶቻችንን ይመልከቱ።">
+        Every project is an opportunity to create something thoughtful, beautiful and useful. Explore our creative and document services.
+      </p>
+    </div>
+
+    <div class="services">
+      <article class="service reveal"><div class="service-top"><span>01 / DESIGN</span><span>✦</span></div><div class="service-symbol">✳</div><h3 data-en="Graphic Design" data-am="ግራፊክ ዲዛይን">Graphic Design</h3><p data-en="Turn ideas into art—creative visual communication for brands, businesses and individuals." data-am="ሀሳቦችን ወደ ጥበብ ይቀይሩ—ለብራንዶች፣ ለንግድ ድርጅቶች እና ለግለሰቦች የፈጠራ ዲዛይን።">Turn ideas into art—creative visual communication for brands, businesses and individuals.</p></article>
+      <article class="service reveal"><div class="service-top"><span>02 / PRINT</span><span>✦</span></div><div class="service-symbol">▤</div><h3 data-en="Banner Design & Printing" data-am="የባነር ዲዛይን እና ህትመት">Banner Design & Printing</h3><p data-en="Make your brand stand out with distinctive banner layouts and high-resolution printing." data-am="ብራንድዎን ጎልቶ እንዲታይ የሚያደርጉ ልዩ የባነር ዲዛይኖች እና ከፍተኛ ጥራት ያለው ህትመት።">Make your brand stand out with distinctive banner layouts and high-resolution printing.</p></article>
+      <article class="service reveal"><div class="service-top"><span>03 / IDENTITY</span><span>✦</span></div><div class="service-symbol">▧</div><h3 data-en="Business Card Design" data-am="የቢዝነስ ካርድ ዲዛይን">Business Card Design</h3><p data-en="Elegant, memorable business card design. Design service only." data-am="ውብ እና የማይረሳ የቢዝነስ ካርድ ዲዛይን። የዲዛይን አገልግሎት ብቻ።">Elegant, memorable business card design. Design service only.</p></article>
+      <article class="service reveal"><div class="service-top"><span>04 / IDENTITY</span><span>✦</span></div><div class="service-symbol">▣</div><h3 data-en="ID Card Design & Printing" data-am="የመታወቂያ ካርድ ዲዛይን እና ህትመት">ID Card Design & Printing</h3><p data-en="Personalized ID card design and durable printing solutions." data-am="ለድርጅቶች እና ለተቋማት የሚሆን የመታወቂያ ካርድ ዲዛይን እና ህትመት።">Personalized ID card design and durable printing solutions.</p></article>
+      <article class="service reveal"><div class="service-top"><span>05 / DOCUMENTS</span><span>✦</span></div><div class="service-symbol">✎</div><h3 data-en="Document Preparation" data-am="የሰነድ ዝግጅት">Document Preparation</h3><p data-en="Professional & precise typing, formatting and document preparation." data-am="ሙያዊ እና ትክክለኛ ጽሁፍ መተየብ፣ ማስተካከል እና የሰነድ ዝግጅት።">Professional & precise typing, formatting and document preparation.</p></article>
+      <article class="service reveal"><div class="service-top"><span>06 / PRINT</span><span>✦</span></div><div class="service-symbol">▤</div><h3 data-en="Photocopy & Printing" data-am="ፎቶኮፒ እና ህትመት">Photocopy & Printing</h3><p data-en="Fast and reliable everyday photocopying and high-quality document printing." data-am="ፈጣን እና አስተማማኝ የዕለት ተዕለት የፎቶኮፒ እና የሰነድ ህትመት አገልግሎቶች።">Fast and reliable everyday photocopying and high-quality document printing.</p></article>
+      <article class="service reveal"><div class="service-top"><span>07 / DIGITAL</span><span>✦</span></div><div class="service-symbol">⌕</div><h3 data-en="Document Scanning" data-am="ሰነድ ስካን ማድረግ">Document Scanning</h3><p data-en="Convert physical documents into crisp, convenient digital files." data-am="ወረቀት ሰነዶችን ወደ ምቹ ዲጂታል ፋይሎች መቀየር።">Convert physical documents into crisp, convenient digital files.</p></article>
+      <article class="service reveal"><div class="service-top"><span>08 / FINISHING</span><span>✦</span></div><div class="service-symbol">▱</div><h3 data-en="Lamination" data-am="ላሚኔሽን">Lamination</h3><p data-en="Protective document lamination and refined print finishing." data-am="ሰነዶችን ከጉዳት የሚከላከል ጥራት ያለው ላሚኔሽን።">Protective document lamination and refined print finishing.</p></article>
+      <article class="service reveal"><div class="service-top"><span>09 / PHOTO</span><span>✦</span></div><div class="service-symbol">▣</div><h3 data-en="Passport-Size Photos" data-am="የፓስፖርት መጠን ፎቶዎች">Passport-Size Photos</h3><p data-en="Photo editing, printing and copying. No photo-taking." data-am="የፎቶ ማስተካከል፣ ማተም እና ማባዛት አገልግሎት። ፎቶ ማንሳት አይጨምርም።">Photo editing, printing and copying. No photo-taking.</p></article>
+      <article class="service reveal"><div class="service-top"><span>10 / DOCUMENTS</span><span>✦</span></div><div class="service-symbol">▤</div><h3 data-en="CV Writing & Formatting" data-am="የሲቪ (CV) ዝግጅት">CV Writing & Formatting</h3><p data-en="Organized and executive CV preparation tailored to your career." data-am="በስርዓት የተደራጀ እና ሙያዊ የስራ ማመልከቻ (CV) ዝግጅት።">Organized and executive CV preparation tailored to your career.</p></article>
+      <article class="service reveal"><div class="service-top"><span>11 / CUSTOM</span><span>✦</span></div><div class="service-symbol">✧</div><h3 data-en="Custom Design" data-am="ልዩ ትዕዛዝ ዲዛይን">Custom Design</h3><p data-en="Personalized concepts with free customer revisions." data-am="ከነጻ የደንበኛ ማስተካከያ ጋር የሚቀርቡ ልዩ ዲዛይኖች።">Personalized concepts with free customer revisions.</p></article>
+      <article class="service reveal"><div class="service-top"><span>12 / ONLINE</span><span>✦</span></div><div class="service-symbol">⌁</div><h3 data-en="Online Services" data-am="የኦንላይን አገልግሎቶች">Online Services</h3><p data-en="Share your requirements through Telegram or WhatsApp and receive completed work remotely." data-am="ፍላጎትዎን በቴሌግራም ወይም በዋትስአፕ ይላኩ እና የተጠናቀቀውን ስራ በርቀት ይቀበሉ።">Share your requirements through Telegram or WhatsApp and receive completed work remotely.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BANNER ON DEEP BURGUNDY -->
+<section class="feature">
+  <div class="container feature-inner reveal">
+    <div>
+      <div class="kicker" data-en="YOUR VISION, OUR CRAFT" data-am="ራዕይዎ፣ የእኛ ጥበብ">YOUR VISION, OUR CRAFT</div>
+      <h2><span data-en="Good ideas deserve" data-am="ጥሩ ሀሳቦች">Good ideas deserve</span><br><span class="gold" data-en="exceptional design." data-am="ልዩ ዲዛይን ይገባቸዋል።">exceptional design.</span></h2>
+      <p data-en="Let's make your next project worth remembering." data-am="ቀጣዩን ስራዎን የማይረሳ እናድርገው።">Let's make your next project worth remembering.</p>
+    </div>
+    <a class="button primary" href="https://t.me/sinan500" target="_blank" rel="noopener" data-en="Start a Project ↗" data-am="ስራ ይጀምሩ ↗">Start a Project ↗</a>
+  </div>
+</section>
+
+<!-- PORTFOLIO ON IVORY -->
+<section class="section ivory-section" id="portfolio">
+  <div class="container">
+    <div class="heading reveal">
+      <div>
+        <div class="kicker" data-en="02 — Creative Possibilities" data-am="02 — የፈጠራ ስራዎች">02 — Creative Possibilities</div>
+        <h2><span data-en="Designed to" data-am="ተጽዕኖ ለመፍጠር">Designed to</span><br><span class="ivory-gold" data-en="make an impact." data-am="የተዘጋጁ ስራዎች።">make an impact.</span></h2>
+      </div>
+      <p data-en="A glimpse of our creative direction—from gold-foil stationery and brochures to large-format outdoor banners and vinyl prints."
+         data-am="የፈጠራ ስራዎቻችን በጥቂቱ—ከወርቅ ፎይል የጽህፈት መሳሪያዎች እና ብሮሹሮች እስከ ትላልቅ የውጭ ባነሮች እና የቪኒል ህትመቶች።">
+        A glimpse of our creative direction—from gold-foil stationery and brochures to large-format outdoor banners and vinyl prints.
+      </p>
+    </div>
+
+    <div class="portfolio">
+      <div class="project reveal">
+        <div class="project-frame">
+          <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85" alt="Gold Foil Brand Notebooks">
+          <div class="project-overlay">
+            <span class="project-tag">01 · BRAND DIRECTION</span>
+            <div class="project-name" data-en="Gold Foil Identity & Stationery" data-am="የወርቅ ፎይል መለያ እና ህትመት">Gold Foil Identity & Stationery</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-frame">
+          <img src="https://images.unsplash.com/photo-1541535650810-10d26f5c2ab3?auto=format&fit=crop&w=700&q=80" alt="Outdoor Large Format Banner">
+          <div class="project-overlay">
+            <span class="project-tag">02 · LARGE FORMAT</span>
+            <div class="project-name" data-en="Outdoor Banners" data-am="የውጭ ማስታወቂያ ባነሮች">Outdoor Banners</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-frame">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=700&q=80" alt="Brochure & Flyer Layouts">
+          <div class="project-overlay">
+            <span class="project-tag">03 · EDITORIAL PRINT</span>
+            <div class="project-name" data-en="Brochures & Flyers" data-am="ብሮሹሮች እና በራሪ ወረቀቶች">Brochures & Flyers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-frame">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=700&q=80" alt="Vibrant Roll Print Media">
+          <div class="project-overlay">
+            <span class="project-tag">04 · COLOR PRESS</span>
+            <div class="project-name" data-en="High-Resolution Vinyl" data-am="ከፍተኛ ጥራት ያለው ቪኒል">High-Resolution Vinyl</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-frame">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=80" alt="Executive Business Cards">
+          <div class="project-overlay">
+            <span class="project-tag">05 · IDENTITY</span>
+            <div class="project-name" data-en="Executive Cards" data-am="የቢዝነስ ካርዶች">Executive Cards</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ON IVORY -->
+<section class="section ivory-section" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="SINAN PRO Studio">
+        <div class="about-monogram">S<sup style="font-size:30px;vertical-align:super">PRO</sup></div>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <div class="kicker" data-en="03 — The Studio" data-am="03 — ስለ ስቱዲዮው">03 — The Studio</div>
+      <h2><span data-en="More than" data-am="ከህትመት">More than</span><br><span class="ivory-gold" data-en="just printing." data-am="በላይ።">just printing.</span></h2>
+      <div class="rule"></div>
+      <p data-en="SINAN PRO Graphics & Printing Press is a creative design and printing business based in Dilla, Ethiopia, dedicated to providing innovative and high-quality solutions."
+         data-am="ሲናን ፕሮ ግራፊክስ እና ማተሚያ ቤት በዲላ፣ ኢትዮጵያ የሚገኝ ፈጠራ የታከለበት እና ከፍተኛ ጥራት ያለው የግራፊክ ዲዛይን እና የህትመት ድርጅት ነው።">
+        SINAN PRO Graphics & Printing Press is a creative design and printing business based in Dilla, Ethiopia, dedicated to providing innovative and high-quality solutions.
+      </p>
+      <p data-en="We bring together creative design, document preparation, printing, photocopying and digital services to help individuals and businesses express their ideas with confidence."
+         data-am="ግለሰቦች እና የንግድ ድርጅቶች ሀሳባቸውን በልበ ሙሉነት እንዲገልጹ ለመርዳት የፈጠራ ዲዛይን፣ የሰነድ ዝግጅት፣ ህትመት፣ ፎቶኮፒ እና ዲጂታል አገልግሎቶችን በአንድ ላይ አጣምረን እንሰጣለን።">
+        We bring together creative design, document preparation, printing, photocopying and digital services to help individuals and businesses express their ideas with confidence.
+      </p>
+      <p data-en="With a passion for creativity and a commitment to excellence, SINAN PRO is your trusted partner."
+         data-am="ለፈጠራ ባለን ፍቅር እና ለላቀ ጥራት ባለን ቁርጠኝነት፣ ሲናን ፕሮ ታማኝ አጋርዎ ነው።">
+        With a passion for creativity and a commitment to excellence, SINAN PRO is your trusted partner.
+      </p>
+      <div class="about-values">
+        <div class="value" data-en="Creative thinking" data-am="የፈጠራ አስተሳሰብ">Creative thinking</div>
+        <div class="value" data-en="Attention to detail" data-am="ለዝርዝር ጉዳዮች ትኩረት">Attention to detail</div>
+        <div class="value" data-en="Customer-focused" data-am="ደንበኛ ተኮር">Customer-focused</div>
+        <div class="value" data-en="Free revisions" data-am="ነጻ ማስተካከያ">Free revisions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT ON IVORY -->
+<section class="section ivory-section" id="contact">
+  <div class="container">
+    <div class="heading center reveal">
+      <div class="kicker" data-en="04 — Get in Touch" data-am="04 — ያግኙን">04 — Get in Touch</div>
+      <h2><span data-en="Let's work" data-am="አብረን">Let's work</span><br><span class="ivory-gold" data-en="together." data-am="እንስራ።">together.</span></h2>
+      <div class="rule"></div>
+      <p data-en="For orders, inquiries, or custom projects, feel free to contact us."
+         data-am="ለትዕዛዞች፣ ለጥያቄዎች ወይም ለልዩ ስራዎች እኛን ለማግኘት አያመንቱ።">
+        For orders, inquiries, or custom projects, feel free to contact us.
+      </p>
+    </div>
+
+    <div class="contact-box reveal">
+      <div class="contact-details">
+        <div class="kicker" data-en="Contact Information" data-am="የመገኛ መረጃ">Contact Information</div>
+        <h2>SINAN<sup>PRO</sup></h2>
+        <p data-en="Graphics & Printing Press · Dilla, Ethiopia" data-am="ግራፊክስ እና ማተሚያ ቤት · ዲላ፣ ኢትዮጵያ">Graphics & Printing Press · Dilla, Ethiopia</p>
+
+        <div class="detail"><strong data-en="Telephone" data-am="ስልክ">Telephone</strong><a href="tel:+251936133997">+251 936 133 997</a><br><a href="tel:+251904795337">+251 904 795 337</a></div>
+        <div class="detail"><strong data-en="Email" data-am="ኢሜይል">Email</strong><a href="mailto:fronsk49@gmail.com">fronsk49@gmail.com</a></div>
+        <div class="detail"><strong data-en="Opening Hours" data-am="የስራ ሰዓት">Opening Hours</strong><span data-en="Every day · 7:30 AM – 8:00 PM" data-am="በየቀኑ · ከጠዋቱ 1:30 – ምሽቱ 2:00">Every day · 7:30 AM – 8:00 PM</span></div>
+        <div class="detail"><strong data-en="Location" data-am="አድራሻ">Location</strong><span data-en="Dilla, Ethiopia" data-am="ዲላ፣ ኢትዮጵያ">Dilla, Ethiopia</span></div>
+
+        <div class="hero-actions">
+          <a class="button dark-primary" href="https://wa.me/251936133997" target="_blank" rel="noopener">WhatsApp ↗</a>
+          <a class="button dark-secondary" href="https://t.me/sinan500" target="_blank" rel="noopener">Telegram ↗</a>
+        </div>
+      </div>
+
+      <div class="map-panel">
         <div>
-          <p class="eyebrow"><span data-en>ABOUT SINAN</span><span data-am>ስለ ሲናን</span></p>
-          <h2>
-            <span data-en>Ideas Deserve Great Design.</span>
-            <span data-am>ሀሳቦች ጥሩ ዲዛይን ይገባቸዋል።</span>
-          </h2>
-          <p>
-            <span data-en>SINAN Graphics & Printing Press is a graphics design and printing business located in Dilla, Ethiopia, providing creative design, document preparation, printing, photocopying and related digital services to individuals and businesses.</span>
-            <span data-am>ሲናን ግራፊክስ እና ፕሪንቲንግ ፕሬስ በዲላ ኢትዮጵያ የሚገኝ ሲሆን የግራፊክ ዲዛይን፣ የሰነድ ዝግጅት፣ ህትመት፣ ፎቶ ኮፒና ዲጂታል አገልግሎቶችን ይሰጣል።</span>
-          </p>
-        </div>
-
-        <div class="about-panel">
-          <h3><span data-en>Our Promise</span><span data-am>ቃል ኪዳናችን</span></h3>
-          <p>
-            <span data-en>We aim to turn your ideas into clear, creative and practical results through attentive service and customer collaboration.</span>
-            <span data-am>በጥራት አገልግሎትና በደንበኛ ትብብር ሀሳቦችዎን ወደ ግልጽና ፈጠራዊ ውጤት ለመቀየር እንጥራለን።</span>
-          </p>
+          <div class="gold" style="font-size:38px">⌖</div>
+          <div class="kicker" data-en="Visit Our Studio" data-am="ስቱዲዮአችንን ይጎብኙ">Visit Our Studio</div>
+          <h3 data-en="Dilla, Ethiopia" data-am="ዲላ፣ ኢትዮጵያ">Dilla, Ethiopia</h3>
+          <p data-en="Print Your Ideas... Build Your Future." data-am="ሀሳብዎን ያትሙ... ወደፊትዎን ይገንቡ።">Print Your Ideas... Build Your Future.</p>
+          <a class="button primary" href="https://www.google.com/maps/dir/?api=1&destination=6.399399,38.31134" target="_blank" rel="noopener" data-en="Find Our Location ↗" data-am="አድራሻችንን በካርታ ይመልከቱ ↗">Find Our Location ↗</a>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+</main>
 
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow"><span data-en>GET IN TOUCH</span><span data-am>ያግኙን</span></p>
-          <h2><span data-en>Contact SINAN</span><span data-am>ሲናንን ያግኙ</span></h2>
-          <p><span data-en>Visit us in Dilla or contact us online for your next project.</span><span data-am>በዲላ ይጎብኙን ወይም ለሚቀጥለው ፕሮጀክትዎ በመስመር ላይ ያግኙን።</span></p>
-        </div>
+<!-- FOOTER ON DEEP BURGUNDY -->
+<footer>
+  <div class="container footer">
+    <div>
+      <a class="brand" href="#home">SINAN<sup>PRO</sup><small>GRAPHICS & PRINTING PRESS</small></a>
+      <div class="footer-copy">© <span id="year"></span> SINAN PRO. <span data-en="All rights reserved." data-am="መብቱ በህግ የተጠበቀ ነው።">All rights reserved.</span><br>PRINT YOUR IDEAS · BUILD YOUR FUTURE</div>
+    </div>
+    <div class="socials">
+      <a href="https://t.me/sinan500" target="_blank" rel="noopener">TELEGRAM</a>
+      <a href="https://wa.me/251936133997" target="_blank" rel="noopener">WHATSAPP</a>
+      <a href="https://www.facebook.com/KieRed1" target="_blank" rel="noopener">FACEBOOK</a>
+      <a href="https://www.pinterest.com/Sinan_Graphics/" target="_blank" rel="noopener">PINTEREST</a>
+      <a href="https://www.youtube.com/@Sinan_graphics" target="_blank" rel="noopener">YOUTUBE</a>
+      <a href="https://www.tiktok.com/@sinan_graphics" target="_blank" rel="noopener">TIKTOK</a>
+    </div>
+  </div>
+</footer>
 
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3><span data-en>Phone & WhatsApp</span><span data-am>ስልክና ዋትስአፕ</span></h3>
-            <p><a href="tel:+251936133997">+251 936 133 997</a></p>
-            <p><a href="tel:+251904795337">+251 904 795 337</a></p>
-            <div class="contact-links">
-              <a class="btn btn-gold" href="https://wa.me/251936133997" target="_blank" rel="noopener">WhatsApp Us</a>
-            </div>
-          </div>
+<script>
+let language = "en";
 
-          <div class="contact-card">
-            <h3><span data-en>Email</span><span data-am>ኢሜይል</span></h3>
-            <p><a href="mailto:fronsk49@gmail.com">fronsk49@gmail.com</a></p>
-          </div>
+const heroSlides = [
+  "https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=1000&q=85"
+];
+let currentSlide = 0;
 
-          <div class="contact-card">
-            <h3><span data-en>Location</span><span data-am>አድራሻ</span></h3>
-            <p><span data-en>Dilla, Ethiopia</span><span data-am>ዲላ፣ ኢትዮጵያ</span></p>
-            <div class="contact-links">
-              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=6.399399,38.31134" target="_blank" rel="noopener">
-                <span data-en>Find Us on Maps</span><span data-am>በካርታ ያግኙን</span>
-              </a>
-            </div>
-          </div>
+function setSlide(index) {
+  currentSlide = index;
+  const img = document.getElementById("heroSlide");
+  img.style.opacity = 0.25;
+  setTimeout(() => {
+    img.src = heroSlides[index];
+    img.style.opacity = 0.84;
+  }, 180);
+  document.querySelectorAll("#heroDots button").forEach((dot, i) => {
+    dot.classList.toggle("active", i === index);
+  });
+}
 
-          <div class="contact-card">
-            <h3><span data-en>Working Hours</span><span data-am>የስራ ሰዓት</span></h3>
-            <p><span data-en>Every day: 7:30 AM – 8:00 PM</span><span data-am>በየቀኑ፦ ከጠዋቱ 1:30 – ከምሽቱ 2:00</span></p>
-            <p><span data-en>Open 7 days a week.</span><span data-am>በሳምንት ሰባት ቀናት ክፍት።</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
+setInterval(() => setSlide((currentSlide + 1) % heroSlides.length), 5500);
 
-    <section class="social">
-      <div class="container">
-        <h2><span data-en>Connect With Us</span><span data-am>በማህበራዊ ሚዲያ ይከተሉን</span></h2>
-        <div class="social-links">
-          <a href="https://t.me/sinan500" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://wa.me/251936133997" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.facebook.com/KieRed1" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.pinterest.com/Sinan_Graphics/" target="_blank" rel="noopener">Pinterest</a>
-          <a href="https://www.youtube.com/@Sinan_graphics" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://www.tiktok.com/@sinan_graphics" target="_blank" rel="noopener">TikTok</a>
-        </div>
-      </div>
-    </section>
-  </main>
+function changeLanguage() {
+  language = language === "en" ? "am" : "en";
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-en][data-am]").forEach(el => {
+    el.textContent = el.dataset[language];
+  });
+  document.getElementById("lang").textContent = language === "en" ? "አማ" : "EN";
+}
 
-  <footer>
-    <strong>SINAN</strong>
-    <p>Print Your Ideas... Build Your Future.</p>
-    <p>© <span id="year"></span> SINAN Graphics & Printing Press. All rights reserved.</p>
-    <p>Dilla, Ethiopia</p>
-  </footer>
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  <script>
-    const languageBtn = document.getElementById("languageBtn");
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+document.querySelectorAll(".navlinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navlinks").classList.remove("open");
+  });
+});
 
-    languageBtn.addEventListener("click", () => {
-      const isAmharic = document.body.classList.toggle("am");
-      languageBtn.textContent = isAmharic ? "English" : "አማርኛ";
-      document.documentElement.lang = isAmharic ? "am" : "en";
-    });
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
 
-    menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-    });
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+</script>
 </body>
 </html>
