@@ -1,2 +1,2 @@
-# kiered1.gethub.io
+# Sinan Graphics
 Sinan Graphics Design and Printing Press Official Website.
